@@ -1,6 +1,6 @@
-package br.com.viasoft.backend.Service;
+package br.com.viasoft.backend.service;
 
-import br.com.viasoft.backend.Service.provider.EmailProvider;
+import br.com.viasoft.backend.service.provider.EmailProvider;
 import br.com.viasoft.backend.dto.EmailDTO;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;

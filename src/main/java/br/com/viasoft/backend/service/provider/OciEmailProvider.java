@@ -1,7 +1,9 @@
-package br.com.viasoft.backend.Service.provider;
+package br.com.viasoft.backend.service.provider;
 
 import br.com.viasoft.backend.dto.EmailDTO;
 import br.com.viasoft.backend.dto.EmailOciDTO;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,6 +17,8 @@ public class OciEmailProvider implements EmailProvider {
 
     @Autowired
     private Validator validator;
+
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
     public void enviarEmail(EmailDTO emailDTO) {
@@ -31,6 +35,11 @@ public class OciEmailProvider implements EmailProvider {
             throw new ConstraintViolationException(violations);
         }
 
-        System.out.println("OCI: " + oci);
+        try {
+            String json = objectMapper.writeValueAsString(oci);
+            System.out.println("OCI: " + json);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException("Erro ao serializar", e);
+        }
     }
 }

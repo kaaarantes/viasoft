@@ -1,7 +1,9 @@
-package br.com.viasoft.backend.Service.provider;
+package br.com.viasoft.backend.service.provider;
 
 import br.com.viasoft.backend.dto.EmailAwsDTO;
 import br.com.viasoft.backend.dto.EmailDTO;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Validator;
@@ -15,6 +17,8 @@ public class AwsEmailProvider implements EmailProvider {
 
     @Autowired
     private Validator validator;
+
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
     public void enviarEmail(EmailDTO emailDTO) {
@@ -31,7 +35,12 @@ public class AwsEmailProvider implements EmailProvider {
             throw new ConstraintViolationException(violations);
         }
 
-        System.out.println("AWS: " + aws);
+        try {
+            String json = objectMapper.writeValueAsString(aws);
+            System.out.println("AWS: " + json);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException("Erro ao serializar", e);
+        }
     }
 
 }

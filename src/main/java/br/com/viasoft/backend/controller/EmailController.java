@@ -1,6 +1,6 @@
-package br.com.viasoft.backend.Controller;
+package br.com.viasoft.backend.controller;
 
-import br.com.viasoft.backend.Service.EmailService;
+import br.com.viasoft.backend.service.EmailService;
 import br.com.viasoft.backend.dto.EmailDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;

@@ -1,4 +1,4 @@
-package br.com.viasoft.backend.Service.provider;
+package br.com.viasoft.backend.service.provider;
 
 import br.com.viasoft.backend.dto.EmailDTO;
 
